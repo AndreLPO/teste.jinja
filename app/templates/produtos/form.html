@@ -1,0 +1,63 @@
+{% extends "base.html" %} {% block content %}
+
+<h1>{% if produto %} Editar Produto {% else %} Novo Produto {% endif %}</h1>
+
+<form
+  method="post"
+  action="{% if produto %}
+                /produtos/{{ produto.id }}
+              {% else %}
+                /produtos
+              {% endif %}"
+>
+  <div>
+    <label>Nome:</label>
+    <input
+      type="text"
+      name="nome"
+      value="{{ produto.nome if produto else '' }}"
+      required
+    />
+  </div>
+
+  <div>
+    <label>Descrição:</label>
+    <input
+      type="text"
+      name="descricao"
+      value="{{ produto.descricao if produto else '' }}"
+      required
+    />
+  </div>
+
+  <div>
+    <label>Preço:</label>
+    <input
+      type="number"
+      step="0.01"
+      name="preco"
+      value="{{ produto.preco if produto else '' }}"
+      required
+    />
+  </div>
+
+  <button type="submit">
+    {% if produto %} Atualizar {% else %} Criar {% endif %}
+  </button>
+</form>
+
+<br />
+
+<a href="/produtos">Voltar</a>
+
+{% if produto %}
+<hr />
+
+<form
+  method="post"
+  action="/produtos/{{ produto.id }}/delete"
+  onsubmit="return confirm('Tem certeza que deseja excluir?');"
+>
+  <button type="submit" class="btn-delete">Excluir Produto</button>
+</form>
+{% endif %} {% endblock %}

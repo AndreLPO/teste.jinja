@@ -1,0 +1,14 @@
+{% extends "base.html" %} {% block title %}Produtos{% endblock %} {% block
+content %}
+
+<header class="header">
+  <h1>Lista de Produtos</h1>
+  <a href="/produtos/novo" class="btn"> + Novo Produto </a>
+</header>
+
+<div class="grid">
+  {% for produto in produtos %} {% include "components/product_card.html" %} {%
+  endfor %}
+</div>
+
+{% endblock %}

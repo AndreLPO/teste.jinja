@@ -1,0 +1,9 @@
+{% macro product_card(produto) %}
+<div class="card">
+  <h3>{{ produto.nome }}</h3>
+  <p>{{ produto.descricao }}</p>
+  <div class="card-footer">
+    <span class="preco">R$ {{ produto.preco }}</span>
+  </div>
+</div>
+{% endmacro %}
